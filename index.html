@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QuickDoc provides calm, clear guidance for emergencies and medicine safety.">
+  <title>QuickDoc — Emergency Care, Made Clear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.1.0/css/all.min.css">
+  <style>
+    :root {
+      --navy: #12324a;
+      --teal: #16848a;
+      --teal-dark: #116d72;
+      --mint: #edf7f5;
+      --ice: #f6f9f8;
+      --cream: #fffdf8;
+      --ink: #1d3040;
+      --muted: #667681;
+      --line: #dce7e5;
+      --coral: #d95f54;
+      --shadow: 0 18px 45px rgba(27, 75, 90, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+    button, input, textarea { font: inherit; }
+    a { color: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    .emergency-bar {
+      background: var(--navy);
+      color: white;
+      font-size: .88rem;
+    }
+    .emergency-bar .container {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .emergency-bar strong { color: #fff; }
+    .emergency-bar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--navy);
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 800;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 253, 248, .94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(220, 231, 229, .9);
+    }
+    nav { height: 82px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand img { width: 44px; height: 44px; object-fit: contain; }
+    .brand-name { display: block; font-family: "Manrope", sans-serif; font-size: 1.35rem; font-weight: 800; line-height: 1; color: var(--navy); }
+    .brand-tag { display: block; margin-top: 5px; color: var(--teal); font-size: .63rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { text-decoration: none; font-weight: 700; font-size: .95rem; }
+    .nav-links a:not(.cta):hover { color: var(--teal); }
+    .nav-links a.active { color: var(--teal); }
+    .cta {
+      background: var(--teal);
+      color: #fff;
+      border-radius: 999px;
+      padding: 12px 21px;
+      box-shadow: 0 8px 20px rgba(22, 132, 138, .16);
+    }
+    .cta:hover { background: var(--teal-dark); }
+    .menu-button { display: none; border: 0; background: transparent; color: var(--navy); font-size: 1.25rem; }
+
+    .hero {
+      min-height: 610px;
+      display: grid;
+      align-items: center;
+      background:
+        radial-gradient(circle at 84% 24%, rgba(197, 229, 223, .72), transparent 22%),
+        radial-gradient(circle at 65% 72%, rgba(225, 239, 236, .8), transparent 20%),
+        linear-gradient(115deg, #fffdf8 0%, #f7faf7 100%);
+      overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 42px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--teal-dark);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--teal); }
+    h1, h2, h3 { font-family: "Manrope", sans-serif; color: var(--navy); }
+    h1 { max-width: 670px; margin: 0; font-size: clamp(3.1rem, 6vw, 5.7rem); line-height: .98; letter-spacing: -.055em; }
+    h1 span { color: var(--teal); }
+    .hero-copy > p { max-width: 570px; margin: 24px 0 30px; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 22px;
+      text-decoration: none;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .button-primary { background: var(--teal); color: #fff; }
+    .button-primary:hover { background: var(--teal-dark); }
+    .button-secondary { background: #fff; color: var(--navy); border: 1px solid var(--line); }
+
+    .hero-visual { position: relative; min-height: 470px; display: grid; place-items: center; }
+    .care-card {
+      position: relative;
+      width: 400px;
+      max-width: 90%;
+      height: 405px;
+      border-radius: 210px 210px 28px 28px;
+      background: #dcece8;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .care-card::after {
+      content: "";
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border: 38px solid rgba(255,255,255,.58);
+      border-radius: 50%;
+      right: -92px;
+      bottom: -106px;
+    }
+    .pulse-icon {
+      position: absolute;
+      z-index: 2;
+      width: 170px;
+      height: 170px;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: var(--navy);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 5rem;
+      box-shadow: 0 22px 40px rgba(18, 50, 74, .18);
+    }
+    .status-card {
+      position: absolute;
+      z-index: 4;
+      left: 0;
+      bottom: 52px;
+      width: 190px;
+      border-radius: 16px;
+      background: #fff;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .status-card small { color: var(--muted); display: block; }
+    .status-card strong { display: flex; align-items: center; gap: 8px; color: var(--navy); }
+    .status-card i { color: #41a181; }
+    .float-chip {
+      position: absolute;
+      z-index: 4;
+      right: 0;
+      top: 82px;
+      width: 142px;
+      height: 142px;
+      border-radius: 50%;
+      background: var(--coral);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-weight: 800;
+      line-height: 1.25;
+      box-shadow: 0 16px 35px rgba(217,95,84,.20);
+    }
+
+    section { scroll-margin-top: 126px; }
+    .quick-guide { padding: 78px 0 88px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 34px; }
+    .section-heading h2 { margin: 4px 0 0; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; letter-spacing: -.04em; }
+    .section-heading p { max-width: 430px; color: var(--muted); margin: 0 0 4px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .guide-card {
+      min-height: 270px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #fff;
+      padding: 28px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .guide-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .guide-number { color: var(--teal); font-family: "Manrope", sans-serif; font-weight: 800; font-size: .78rem; }
+    .guide-card i { display: grid; place-items: center; width: 50px; height: 50px; margin: 24px 0 18px; border-radius: 14px; background: var(--mint); color: var(--teal); font-size: 1.25rem; }
+    .guide-card h3 { margin: 0 0 8px; font-size: 1.18rem; }
+    .guide-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+    .medicine-section { background: var(--mint); padding: 88px 0; }
+    .medicine-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 64px; align-items: center; }
+    .medicine-copy h2 { margin: 4px 0 18px; font-size: clamp(2.2rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -.04em; }
+    .medicine-copy > p { color: var(--muted); }
+    .safety-list { display: grid; gap: 11px; margin: 24px 0 28px; }
+    .safety-list span { display: flex; align-items: flex-start; gap: 10px; font-weight: 700; }
+    .safety-list i { margin-top: 4px; color: var(--teal); }
+    .medicine-panel { background: #fff; border-radius: 24px; padding: 18px; box-shadow: var(--shadow); }
+    .medicine-row { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 14px; padding: 16px 10px; border-bottom: 1px solid var(--line); }
+    .medicine-row:last-child { border-bottom: 0; }
+    .medicine-row .icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 13px; background: var(--ice); color: var(--teal); }
+    .medicine-row strong { display: block; }
+    .medicine-row small { color: var(--muted); }
+    .tag { border-radius: 999px; background: var(--mint); color: var(--teal-dark); padding: 6px 9px; font-size: .72rem; font-weight: 800; }
+    .medicine-library { margin-top: 68px; }
+    .library-toolbar { display: grid; grid-template-columns: 1fr auto; gap: 12px; margin-bottom: 18px; }
+    .search-box { position: relative; }
+    .search-box i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--teal); }
+    .search-box input { width: 100%; height: 50px; border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 0 16px 0 44px; color: var(--ink); }
+    .category-select { height: 50px; min-width: 190px; border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 0 38px 0 14px; color: var(--ink); }
+    .library-meta { display: flex; justify-content: space-between; margin: 0 0 12px; color: var(--muted); font-size: .86rem; }
+    .problem-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .problem-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+    .problem-card-top { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .problem-card h3 { margin: 0 0 7px; font-size: 1rem; }
+    .category-tag { flex: 0 0 auto; border-radius: 999px; background: var(--mint); color: var(--teal-dark); padding: 5px 8px; font-size: .68rem; font-weight: 800; }
+    .problem-card p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .problem-card strong { color: var(--navy); }
+    .problem-description { margin: 8px 0 12px !important; }
+    .treatment-grid { display: grid; gap: 8px; }
+    .treatment-box { border-top: 1px solid var(--line); padding-top: 8px; }
+    .treatment-box strong { display: block; margin-bottom: 3px; font-size: .78rem; color: var(--teal-dark); }
+    .treatment-box p { line-height: 1.45; }
+    .no-results { display: none; grid-column: 1 / -1; background: #fff; border: 1px dashed var(--line); border-radius: 16px; padding: 30px; text-align: center; color: var(--muted); }
+    .library-disclaimer { margin: 14px 0 0; color: var(--muted); font-size: .78rem; }
+
+    .about-section { padding: 88px 0; background: #fff; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
+    .about-copy h2 { margin: 4px 0 18px; font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.08; letter-spacing: -.04em; }
+    .about-copy p { color: var(--muted); }
+    .source-list { display: grid; gap: 12px; margin-top: 24px; }
+    .source-list a { display: flex; justify-content: space-between; align-items: center; text-decoration: none; border-bottom: 1px solid var(--line); padding: 13px 0; font-weight: 700; }
+    .source-list a i { color: var(--teal); }
+    .disclaimer { border-left: 4px solid var(--coral); background: #fff8f6; border-radius: 0 14px 14px 0; padding: 22px 24px; }
+    .disclaimer h3 { margin: 0 0 8px; }
+    .disclaimer p { margin: 0; color: var(--muted); }
+
+    footer { background: var(--navy); color: #dbe8e9; padding: 40px 0 22px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; align-items: start; }
+    footer .brand-name { color: #fff; }
+    footer p { color: #bdcfd2; max-width: 400px; }
+    footer h3 { color: #fff; font-size: .9rem; margin: 4px 0 12px; }
+    footer a { display: block; color: #dbe8e9; text-decoration: none; margin: 7px 0; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); margin-top: 28px; padding-top: 18px; display: flex; justify-content: space-between; color: #aebfc2; font-size: .78rem; }
+
+    .plan-modal { width: min(620px, calc(100% - 32px)); max-height: calc(100vh - 32px); border: 0; border-radius: 24px; padding: 0; color: var(--ink); box-shadow: 0 30px 80px rgba(18,50,74,.26); }
+    .plan-modal::backdrop { background: rgba(18,50,74,.48); backdrop-filter: blur(5px); }
+    .modal-head { display: flex; justify-content: space-between; align-items: start; padding: 24px 26px 18px; border-bottom: 1px solid var(--line); }
+    .modal-head h2 { margin: 0; font-size: 1.5rem; }
+    .modal-head p { margin: 3px 0 0; color: var(--muted); font-size: .88rem; }
+    .close-modal { border: 0; background: var(--ice); color: var(--navy); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; }
+    .plan-form { padding: 22px 26px 26px; display: grid; gap: 14px; }
+    .plan-form label { display: grid; gap: 6px; font-size: .86rem; font-weight: 800; }
+    .plan-form input, .plan-form textarea { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; color: var(--ink); background: #fff; }
+    .plan-form textarea { min-height: 76px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .plan-output { display: none; padding: 22px 26px 26px; white-space: pre-wrap; color: var(--ink); background: var(--ice); }
+    .plan-output.visible { display: block; }
+    .privacy-note { color: var(--muted); font-size: .78rem; }
+
+    @media (max-width: 900px) {
+      .container { width: min(100% - 32px, 1120px); }
+      .nav-links { display: none; position: absolute; left: 16px; right: 16px; top: 82px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); }
+      .nav-links.open { display: grid; gap: 4px; }
+      .nav-links a { padding: 10px; }
+      .nav-links .cta { text-align: center; margin-top: 4px; }
+      .menu-button { display: block; }
+      .hero { min-height: auto; padding: 74px 0 50px; }
+      .hero-grid, .medicine-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero-copy { text-align: center; }
+      .hero-copy > p { margin-inline: auto; }
+      .eyebrow { justify-content: center; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { min-height: 420px; }
+      .guide-grid { grid-template-columns: 1fr; }
+      .guide-card { min-height: 230px; }
+      .medicine-grid { gap: 36px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .emergency-bar .container { align-items: center; }
+      .emergency-bar span { max-width: 190px; }
+      nav { height: 72px; }
+      .nav-links { top: 72px; }
+      .brand img { width: 38px; height: 38px; }
+      .brand-tag { display: none; }
+      h1 { font-size: 3.25rem; }
+      .hero { padding-top: 54px; }
+      .hero-visual { min-height: 330px; }
+      .care-card { height: 315px; max-width: 82%; }
+      .pulse-icon { width: 128px; height: 128px; font-size: 3.7rem; }
+      .status-card { width: 170px; bottom: 20px; }
+      .float-chip { width: 112px; height: 112px; right: -2px; top: 42px; font-size: .82rem; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 14px; }
+      .quick-guide, .medicine-section, .about-section { padding: 64px 0; }
+      .medicine-row { grid-template-columns: 44px 1fr; }
+      .medicine-row .tag { display: none; }
+      .library-toolbar { grid-template-columns: 1fr; }
+      .category-select { width: 100%; }
+      .problem-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-bottom { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="emergency-bar">
+    <div class="container">
+      <span><strong>Life-threatening emergency?</strong> Call local help now.</span>
+      <a href="tel:999" aria-label="Call emergency services in Bangladesh"><i class="fa-solid fa-phone"></i> Call 999</a>
+    </div>
+  </div>
+
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="QuickDoc home">
+        <img src="Logo.png" alt="">
+        <span>
+          <span class="brand-name">QuickDoc</span>
+          <span class="brand-tag">Emergency care, made clear</span>
+        </span>
+      </a>
+      <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="nav-links">
+        <a class="active" href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#medicine">Medicine</a>
+        <button class="cta open-plan" type="button" style="border:0; cursor:pointer;">Make Plan</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Prepared care starts here</span>
+          <h1>Be ready for the <span>unexpected.</span></h1>
+          <p>Clear first-aid basics, emergency steps, and safe medicine guidance — ready when every second matters.</p>
+          <div class="hero-actions">
+            <button class="button button-primary open-plan" type="button"><i class="fa-solid fa-clipboard-check"></i> Make a plan</button>
+            <a class="button button-secondary" href="#first-aid">View first aid <i class="fa-solid fa-arrow-down"></i></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Emergency care illustration">
+          <div class="care-card">
+            <div class="pulse-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+          </div>
+          <div class="status-card">
+            <small>Emergency support</small>
+            <strong><i class="fa-solid fa-circle-check"></i> Ready to help</strong>
+          </div>
+          <div class="float-chip">Call 999<br>for help</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-guide" id="first-aid">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">First aid basics</span>
+            <h2>Know what to do next</h2>
+          </div>
+          <p>Stay calm, protect the person from further harm, and call emergency services for life-threatening situations.</p>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <span class="guide-number">01</span>
+            <i class="fa-solid fa-phone-volume"></i>
+            <h3>Call for emergency help</h3>
+            <p>Call 999 in Bangladesh or 112/911 elsewhere if someone is unconscious, cannot breathe, or has severe bleeding.</p>
+          </article>
+          <article class="guide-card">
+            <span class="guide-number">02</span>
+            <i class="fa-solid fa-kit-medical"></i>
+            <h3>Keep a stocked kit</h3>
+            <p>Include bandages, gauze, tape, gloves, antiseptic, scissors, a flashlight, and a printed list of important medicines.</p>
+          </article>
+          <article class="guide-card">
+            <span class="guide-number">03</span>
+            <i class="fa-solid fa-user-shield"></i>
+            <h3>Help within your training</h3>
+            <p>Do only what you are trained to do. Continue to follow emergency-dispatch instructions until help arrives.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="medicine-section" id="medicine">
+      <div class="container medicine-grid">
+        <div class="medicine-copy">
+          <span class="eyebrow">Medicine safety</span>
+          <h2>Medicines need a careful plan.</h2>
+          <p>Even common medicines can cause side effects or interactions. Read the official label and ask a pharmacist or doctor when unsure.</p>
+          <div class="safety-list">
+            <span><i class="fa-solid fa-circle-check"></i> Follow the label and your clinician’s directions</span>
+            <span><i class="fa-solid fa-circle-check"></i> Store medicines safely and away from children</span>
+            <span><i class="fa-solid fa-circle-check"></i> Check allergies, pregnancy, and interactions</span>
+          </div>
+          <button class="button button-primary open-plan" type="button"><i class="fa-solid fa-plus"></i> Add medicines to plan</button>
+        </div>
+        <div class="medicine-panel" aria-label="Medication safety checklist">
+          <div class="medicine-row">
+            <span class="icon"><i class="fa-solid fa-list-check"></i></span>
+            <span><strong>Read the label</strong><small>Check dose, timing, and warnings</small></span>
+            <span class="tag">Essential</span>
+          </div>
+          <div class="medicine-row">
+            <span class="icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <span><strong>Check interactions</strong><small>Ask before mixing medicines</small></span>
+            <span class="tag">Safety</span>
+          </div>
+          <div class="medicine-row">
+            <span class="icon"><i class="fa-solid fa-temperature-low"></i></span>
+            <span><strong>Store correctly</strong><small>Keep dry, cool, and clearly labeled</small></span>
+            <span class="tag">Storage</span>
+          </div>
+          <div class="medicine-row">
+            <span class="icon"><i class="fa-solid fa-recycle"></i></span>
+            <span><strong>Dispose safely</strong><small>Use a pharmacy take-back option</small></span>
+            <span class="tag">Proper use</span>
+          </div>
+        </div>
+      </div>
+      <div class="container medicine-library">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Common health guide</span>
+            <h2>Problems & medicines</h2>
+          </div>
+          <p>Browse common, non-emergency concerns. This list is general information, not a diagnosis or prescription.</p>
+        </div>
+        <div class="library-toolbar">
+          <label class="search-box" aria-label="Search health problems or medicines">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="medicineSearch" type="search" placeholder="Search problems or medicines">
+          </label>
+          <select class="category-select" id="medicineCategory" aria-label="Filter by category">
+            <option value="All">All categories</option>
+          </select>
+        </div>
+        <div class="library-meta">
+          <span id="libraryCount">Showing 100 concerns</span>
+          <span>General guidance only</span>
+        </div>
+        <div class="problem-grid" id="problemGrid">
+          <div class="no-results" id="noResults">No matching concern found. Try another search.</div>
+        </div>
+        <p class="library-disclaimer"><strong>Safety note:</strong> Medicines are not suitable for every person or condition. Check labels, allergies, pregnancy status, interactions, and local pharmacist guidance. Seek professional care for persistent or severe symptoms.</p>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <span class="eyebrow">About QuickDoc</span>
+          <h2>Simple guidance, grounded in trusted sources.</h2>
+          <p>QuickDoc is an informational guide designed to help people recognize urgent situations, prepare an emergency plan, and use medicines more safely.</p>
+          <div class="source-list">
+            <a href="https://medlineplus.gov/" target="_blank" rel="noopener noreferrer">MedlinePlus <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a href="https://www.who.int/" target="_blank" rel="noopener noreferrer">World Health Organization <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a href="https://www.redcross.org/" target="_blank" rel="noopener noreferrer">American Red Cross <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+        <aside class="disclaimer">
+          <h3><i class="fa-solid fa-circle-info" style="color:var(--coral); margin-right:8px;"></i> Important medical disclaimer</h3>
+          <p>QuickDoc does not provide diagnosis or personal medical advice and is not a substitute for a healthcare professional. For severe symptoms or life-threatening events, call your local emergency number immediately.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color:#fff;">
+            <img src="Logo.png" alt="">
+            <span class="brand-name">QuickDoc</span>
+          </div>
+          <p>Clear, calm, and practical health information for everyday preparedness.</p>
+        </div>
+        <div>
+          <h3>Emergency numbers</h3>
+          <a href="tel:999">Bangladesh — 999</a>
+          <a href="tel:112">International — 112</a>
+          <a href="tel:911">United States — 911</a>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="#first-aid">First aid</a>
+          <a href="#medicine">Medicine safety</a>
+          <button class="open-plan" type="button" style="border:0;background:none;color:#dbe8e9;padding:0;margin:7px 0;cursor:pointer;">Make a plan</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 QuickDoc</span>
+        <span>General information — not medical advice</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="plan-modal" id="planModal">
+    <div class="modal-head">
+      <div>
+        <h2>Create my emergency plan</h2>
+        <p>This stays in this browser only.</p>
+      </div>
+      <button class="close-modal" type="button" aria-label="Close plan"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form class="plan-form" id="planForm">
+      <div class="form-row">
+        <label>Emergency contact
+          <input name="contact" type="text" placeholder="Name and phone number">
+        </label>
+        <label>Healthcare provider
+          <input name="doctor" type="text" placeholder="Doctor or clinic">
+        </label>
+      </div>
+      <label>Medical conditions or allergies
+        <textarea name="conditions" placeholder="List important conditions or allergies"></textarea>
+      </label>
+      <label>Regular medicines
+        <textarea name="medicines" placeholder="Medicine names and approved directions"></textarea>
+      </label>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <span class="privacy-note"><i class="fa-solid fa-lock"></i> Saved locally, never sent to a server.</span>
+        <button class="button button-primary" type="submit">Save plan <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </form>
+    <div class="plan-output" id="planOutput"></div>
+  </dialog>
+
+  <script>
+    const menuButton = document.querySelector(".menu-button");
+    const navLinks = document.querySelector(".nav-links");
+    menuButton.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    }));
+
+    const healthLibrary = [
+      ["Headache", "Pain & fever", "Paracetamol / acetaminophen"],
+      ["Mild fever", "Pain & fever", "Paracetamol / acetaminophen"],
+      ["Muscle pain", "Pain & fever", "Ibuprofen or acetaminophen; topical counterirritants"],
+      ["Back pain", "Pain & fever", "Acetaminophen or ibuprofen; topical pain relief"],
+      ["Joint pain", "Pain & fever", "Acetaminophen or topical NSAID gel"],
+      ["Menstrual cramps", "Pain & fever", "Ibuprofen or naproxen; use only if appropriate"],
+      ["Toothache", "Pain & fever", "Temporary pain reliever; dentist assessment"],
+      ["Migraine", "Pain & fever", "Acetaminophen or NSAIDs; prescribed migraine medicine"],
+      ["Sprain", "Pain & fever", "Acetaminophen or topical NSAID; pharmacist advice"],
+      ["Minor burn pain", "Pain & fever", "Paracetamol / acetaminophen; burn-safe ointment"],
+      ["Common cold", "Cold & flu", "Paracetamol, saline spray, decongestant"],
+      ["Nasal congestion", "Cold & flu", "Saline spray or short-term decongestant"],
+      ["Runny nose", "Cold & flu", "Antihistamine or saline nasal spray"],
+      ["Dry cough", "Cold & flu", "Cough suppressant; honey for adults and older children"],
+      ["Chesty cough", "Cold & flu", "Expectorant; clinician review for lasting cough"],
+      ["Sore throat", "Cold & flu", "Lozenge, sore-throat spray, acetaminophen"],
+      ["Flu symptoms", "Cold & flu", "Paracetamol, fluids; antiviral medicine by prescription"],
+      ["Sinus pain", "Cold & flu", "Saline rinse, pain reliever, decongestant"],
+      ["Hay fever", "Cold & flu", "Cetirizine, loratadine, or intranasal steroid"],
+      ["Post-nasal drip", "Cold & flu", "Saline spray or antihistamine"],
+      ["Indigestion", "Digestive", "Antacid or alginate"],
+      ["Heartburn", "Digestive", "Antacid or famotidine"],
+      ["Nausea", "Digestive", "Dimenhydrinate or bismuth subsalicylate"],
+      ["Motion sickness", "Digestive", "Meclizine or dimenhydrinate"],
+      ["Constipation", "Digestive", "Fiber, polyethylene glycol, or stool softener"],
+      ["Diarrhea", "Digestive", "Oral rehydration salts; loperamide when appropriate"],
+      ["Bloating", "Digestive", "Simethicone"],
+      ["Gas", "Digestive", "Simethicone or alpha-galactosidase"],
+      ["Acid reflux", "Digestive", "Antacid or proton-pump inhibitor"],
+      ["Travel diarrhea", "Digestive", "Oral rehydration salts; clinician advice if severe"],
+      ["Seasonal allergies", "Allergy", "Cetirizine or loratadine"],
+      ["Skin allergy", "Allergy", "Antihistamine or topical hydrocortisone"],
+      ["Itchy eyes", "Allergy", "Antihistamine eye drops"],
+      ["Hives", "Allergy", "Cetirizine or diphenhydramine; emergency care for breathing trouble"],
+      ["Insect bite itching", "Allergy", "Hydrocortisone cream or oral antihistamine"],
+      ["Contact dermatitis", "Allergy", "Hydrocortisone; avoid the triggering substance"],
+      ["Pet allergy", "Allergy", "Cetirizine or loratadine"],
+      ["Dust allergy", "Allergy", "Cetirizine or intranasal corticosteroid"],
+      ["Mild allergic swelling", "Allergy", "Antihistamine; urgent help if it affects breathing"],
+      ["Anaphylaxis risk", "Allergy", "Adrenaline autoinjector if prescribed; call emergency services"],
+      ["Dry skin", "Skin", "Fragrance-free moisturizer or emollient"],
+      ["Mild eczema", "Skin", "Emollient and low-strength hydrocortisone"],
+      ["Athlete's foot", "Skin", "Clotrimazole or terbinafine"],
+      ["Ringworm", "Skin", "Clotrimazole or terbinafine"],
+      ["Dandruff", "Skin", "Zinc pyrithione or ketoconazole shampoo"],
+      ["Acne", "Skin", "Benzoyl peroxide or adapalene"],
+      ["Mild sunburn", "Skin", "Aloe or moisturizer; pain reliever if needed"],
+      ["Minor cuts", "Skin", "Clean water and antiseptic; bandage"],
+      ["Cold sores", "Skin", "Docosanol or prescribed antiviral"],
+      ["Chapped lips", "Skin", "Petroleum jelly or fragrance-free balm"],
+      ["Teething discomfort", "Children", "Paracetamol / acetaminophen; age-appropriate guidance"],
+      ["Child fever", "Children", "Paracetamol or ibuprofen; never give aspirin"],
+      ["Child constipation", "Children", "Pediatric fiber or polyethylene glycol; clinician guidance"],
+      ["Children's motion sickness", "Children", "Pediatric antihistamine; age-appropriate labeling"],
+      ["Head lice", "Children", "Permethrin or dimeticone lice treatment"],
+      ["Pinworm", "Children", "Mebendazole or pyrantel; clinician/pharmacist guidance"],
+      ["Child cough", "Children", "Honey for children over 1; avoid cough medicines for young children"],
+      ["Child cold", "Children", "Saline spray and fever medicine if appropriate"],
+      ["Nappy rash", "Children", "Barrier cream with zinc oxide"],
+      ["Mild dehydration", "Children", "Oral rehydration salts; urgent care for severe signs"],
+      ["Insomnia", "Sleep & stress", "Melatonin only with professional guidance"],
+      ["Temporary anxiety", "Sleep & stress", "Breathing support; clinician review for persistent symptoms"],
+      ["Shift-work sleep trouble", "Sleep & stress", "Melatonin only with professional guidance"],
+      ["Stress headache", "Sleep & stress", "Paracetamol or ibuprofen; stress support"],
+      ["Jet lag", "Sleep & stress", "Melatonin only if appropriate"],
+      ["Restless sleep", "Sleep & stress", "Sleep hygiene; short-term antihistamine is not recommended routinely"],
+      ["Panic symptoms", "Sleep & stress", "Grounding and breathing; urgent help if severe"],
+      ["Burnout", "Sleep & stress", "Rest and professional support"],
+      ["Adjustment stress", "Sleep & stress", "Counseling support; medicine only if prescribed"],
+      ["Mild depression symptoms", "Sleep & stress", "Mental-health professional review"],
+      ["Minor eye irritation", "Eye, ear & mouth", "Lubricating artificial tears"],
+      ["Dry eyes", "Eye, ear & mouth", "Artificial tears or lubricating eye gel"],
+      ["Red eyes", "Eye, ear & mouth", "Lubricating drops; urgent care for pain or vision change"],
+      ["Ear wax buildup", "Eye, ear & mouth", "Carbamide peroxide ear drops; no ear-canal insertion"],
+      ["Earache", "Eye, ear & mouth", "Pain reliever; clinician review if severe or persistent"],
+      ["Swimmer's ear", "Eye, ear & mouth", "Acetic-acid or antibiotic ear drops by clinician"],
+      ["Mouth ulcers", "Eye, ear & mouth", "Protective gel or topical anesthetic"],
+      ["Minor gum irritation", "Eye, ear & mouth", "Salt-water rinse and oral gels"],
+      ["Bad breath", "Eye, ear & mouth", "Dental care and antiseptic mouthwash"],
+      ["Blocked nose", "Eye, ear & mouth", "Saline spray or short-term decongestant"],
+      ["Heartburn in pregnancy", "Women's health", "Calcium antacid; clinician approval preferred"],
+      ["Morning sickness", "Women's health", "Vitamin B6 or prescribed anti-nausea medicine"],
+      ["Menstrual pain", "Women's health", "Ibuprofen or naproxen; clinician guidance if heavy"],
+      ["Heavy periods", "Women's health", "Clinician assessment; tranexamic acid or contraception if prescribed"],
+      ["Vaginal thrush", "Women's health", "Clotrimazole or fluconazole with clinician/pharmacist guidance"],
+      ["Bacterial vaginosis", "Women's health", "Antibiotic prescription after assessment"],
+      ["Urinary discomfort", "Women's health", "Fluids and clinician assessment; antibiotics if infection is confirmed"],
+      ["Breast tenderness", "Women's health", "Supportive care; clinician review for new lumps"],
+      ["Postpartum pain", "Women's health", "Clinician-approved paracetamol or ibuprofen"],
+      ["Hot flushes", "Women's health", "Cooling measures; clinician review for treatment options"],
+      ["Type 2 diabetes support", "Chronic conditions", "Metformin or other prescribed treatment; not for self-starting"],
+      ["High blood pressure", "Chronic conditions", "Clinician-prescribed antihypertensive medicines"],
+      ["High cholesterol", "Chronic conditions", "Statins or other medicine by clinician assessment"],
+      ["Asthma symptoms", "Chronic conditions", "Reliever inhaler and clinician-defined asthma plan"],
+      ["Chronic heartburn", "Chronic conditions", "Antacid or clinician-prescribed acid-control medicine"],
+      ["Migraine prevention", "Chronic conditions", "Prescription preventive medicine; clinician review"],
+      ["Epilepsy seizure follow-up", "Chronic conditions", "Prescription anticonvulsant; never stop abruptly"],
+      ["Hypothyroidism", "Chronic conditions", "Levothyroxine by prescription and blood monitoring"],
+      ["Gout", "Chronic conditions", "Colchicine or allopurinol by clinician assessment"],
+      ["Peptic ulcer", "Chronic conditions", "Proton-pump inhibitor and Helicobacter treatment if prescribed"]
+    ];
+
+    const problemGrid = document.querySelector("#problemGrid");
+    const medicineSearch = document.querySelector("#medicineSearch");
+    const medicineCategory = document.querySelector("#medicineCategory");
+    const libraryCount = document.querySelector("#libraryCount");
+    const noResults = document.querySelector("#noResults");
+
+    const categories = [...new Set(healthLibrary.map(item => item[1]))].sort();
+    categories.forEach(category => {
+      const option = document.createElement("option");
+      option.value = category;
+      option.textContent = category;
+      medicineCategory.appendChild(option);
+    });
+
+    function getProblemAdvice(problem, category, medicine) {
+      const categoryDescriptions = {
+        "Pain & fever": "This may cause discomfort, reduced movement, or fever. A minor case may improve with rest and careful self-care.",
+        "Cold & flu": "This usually involves upper-airway or flu-like symptoms. Rest, fluids, and symptom relief may help mild cases.",
+        "Digestive": "This involves stomach or bowel discomfort. Mild symptoms may settle with hydration and simple food choices.",
+        "Allergy": "This may be an allergic reaction or irritation. Avoid the likely trigger and watch for breathing or facial swelling.",
+        "Skin": "This affects the skin's surface or a small area. Keep the area clean and avoid scratching or irritating products.",
+        "Children": "This concern needs extra care because children may become unwell quickly. Use only age-appropriate products.",
+        "Sleep & stress": "This is about sleep, stress, or emotional wellbeing. Supportive routines may help, but persistent symptoms need review.",
+        "Eye, ear & mouth": "This involves a sensitive eye, ear, or mouth area. Avoid inserting objects and seek help for pain or vision changes.",
+        "Women's health": "This concern needs pregnancy, bleeding, and symptom screening before choosing medicine.",
+        "Chronic conditions": "This may reflect or affect an existing long-term condition. Do not start or stop regular medicine without a clinician.",
+        "Injury & prevention": "This is a minor injury or exposure concern. Protect the area, prevent further harm, and monitor for worsening signs."
+      };
+      const description = categoryDescriptions[category] || "This is a health concern that may need home care or professional review.";
+
+      const travel = medicine.includes("antibiotic") || medicine.includes("prescription") || medicine.includes("Clinician")
+        ? "Carry a summary of the problem, medicines, and contact details. Ask a pharmacist or local clinician for safe, authorized care."
+        : "Carry a basic supply, the original label, water, and a copy of the medicine directions. Use only labelled, travel-safe options.";
+
+      let midnight = "If symptoms are stable and not worsening, keep calm, rest, hydrate where appropriate, and record the symptom time.";
+      if (category === "Children") {
+        midnight = "Check the child's breathing, alertness, colour, and temperature. If they look unusually sleepy or are struggling to breathe, seek urgent care.";
+      } else if (category === "Allergy") {
+        midnight = "Watch for breathing trouble, tongue or throat swelling, or a rapidly spreading rash. Do not wait until morning if these occur.";
+      } else if (category === "Injury & prevention") {
+        midnight = "Keep the person safe, control bleeding if present, and avoid further movement or harmful first-aid remedies.";
+      } else if (category === "Eye, ear & mouth") {
+        midnight = "Avoid putting objects or unapproved liquids into the affected area. Arrange care if pain, discharge, or vision loss worsens.";
+      } else if (category === "Chronic conditions") {
+        midnight = "Do not double doses or restart missed medicines independently. Follow the written care plan and call the clinician or emergency service if warning signs appear.";
+      }
+
+      const emergency = "If the person has severe chest pain, trouble breathing, collapse, blue/grey lips, sudden weakness, heavy bleeding, severe confusion, or rapidly worsening symptoms, call emergency services immediately. Do not wait for a medicine or a clinic.";
+
+      return { description, travel, midnight, emergency };
+    }
+
+    function renderLibrary() {
+      const search = medicineSearch.value.trim().toLowerCase();
+      const category = medicineCategory.value;
+      const matches = healthLibrary.filter(([problem, itemCategory, medicine]) => {
+        const categoryMatches = category === "All" || itemCategory === category;
+        const searchMatches = !search ||
+          problem.toLowerCase().includes(search) ||
+          medicine.toLowerCase().includes(search);
+        return categoryMatches && searchMatches;
+      });
+
+      problemGrid.querySelectorAll(".problem-card").forEach(card => card.remove());
+      noResults.style.display = matches.length ? "none" : "block";
+      libraryCount.textContent = "Showing " + matches.length + " concern" + (matches.length === 1 ? "" : "s");
+
+      matches.forEach(([problem, itemCategory, medicine]) => {
+        const card = document.createElement("article");
+        card.className = "problem-card";
+        const advice = getProblemAdvice(problem, itemCategory, medicine);
+        card.innerHTML =
+          '<div class="problem-card-top"><h3>' + problem + '</h3><span class="category-tag">' + itemCategory + '</span></div>' +
+          '<p class="problem-description">' + advice.description + '</p>' +
+          '<p><strong>General medicine options:</strong> ' + medicine + '</p>' +
+          '<div class="treatment-grid">' +
+            '<div class="treatment-box"><strong>1. When travelling</strong><p>' + advice.travel + '</p></div>' +
+            '<div class="treatment-box"><strong>2. At midnight / away from routine care</strong><p>' + advice.midnight + '</p></div>' +
+            '<div class="treatment-box"><strong>3. Very urgent — cannot wait</strong><p>' + advice.emergency + '</p></div>' +
+          '</div>';
+        problemGrid.insertBefore(card, noResults);
+      });
+    }
+
+    medicineSearch.addEventListener("input", renderLibrary);
+    medicineCategory.addEventListener("change", renderLibrary);
+    renderLibrary();
+
+    const modal = document.querySelector("#planModal");
+    const form = document.querySelector("#planForm");
+    const output = document.querySelector("#planOutput");
+    document.querySelectorAll(".open-plan").forEach(button => button.addEventListener("click", () => {
+      modal.showModal();
+    }));
+    document.querySelector(".close-modal").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", event => {
+      if (event.target === modal) modal.close();
+    });
+
+    const savedPlan = JSON.parse(localStorage.getItem("quickdocPlan") || "null");
+    if (savedPlan) {
+      Object.entries(savedPlan).forEach(([name, value]) => {
+        if (form.elements[name]) form.elements[name].value = value;
+      });
+    }
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      localStorage.setItem("quickdocPlan", JSON.stringify(data));
+      output.textContent =
+        "MY EMERGENCY PLAN\n\n" +
+        "Emergency contact: " + (data.contact || "Not added") + "\n" +
+        "Healthcare provider: " + (data.doctor || "Not added") + "\n" +
+        "Medical conditions / allergies: " + (data.conditions || "Not added") + "\n" +
+        "Regular medicines: " + (data.medicines || "Not added") + "\n\n" +
+        "For a life-threatening emergency, call your local emergency number now.";
+      form.style.display = "none";
+      output.classList.add("visible");
+      output.innerHTML += '<div style="margin-top:18px;"><button class="button button-secondary" type="button" id="editPlan">Edit plan</button></div>';
+      document.querySelector("#editPlan").addEventListener("click", () => {
+        output.classList.remove("visible");
+        output.innerHTML = "";
+        form.style.display = "grid";
+      });
+    });
+  </script>
+</body>
+</html>
